@@ -94,6 +94,42 @@ public class RomanNumerals
 
     public static int FromRoman(string romanNumeral)
     {
-        return 0;
+        int result = 0;
+        if (string.IsNullOrEmpty(romanNumeral))
+        {
+            return result;
+        }
+        for (int i = 0; i < romanNumeral.Length; i++)
+        {
+            char current = romanNumeral[i];
+            int currentValue = GetValue(current);
+            int nextValue = (i + 1 < romanNumeral.Length) ? GetValue(romanNumeral[i + 1]) : 0;
+
+            if (currentValue < nextValue)
+            {
+                result -= currentValue;
+            }
+            else
+            {
+                result += currentValue;
+            }
+        }
+
+        return result;
+    }
+
+    private static int GetValue(char romanChar)
+    {
+        return romanChar switch
+        {
+            'I' => 1,
+            'V' => 5,
+            'X' => 10,
+            'L' => 50,
+            'C' => 100,
+            'D' => 500,
+            'M' => 1000,
+            _ => throw new ArgumentException($"Invalid Roman numeral character: {romanChar}")
+        };
     }
 }

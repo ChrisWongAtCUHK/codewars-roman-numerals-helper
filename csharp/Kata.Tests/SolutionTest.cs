@@ -12,4 +12,15 @@ public class SolutionTest
 
         Assert.That(actual, Is.EqualTo(expected));
     }
+
+    [Test, Order(2)]
+    public void TestToRoman_002()
+    {
+        int input = 2;
+        string expected = "II";
+
+        string actual = RomanNumerals.ToRoman(input);
+
+        Assert.That(actual, Is.EqualTo(expected));
+    }
 }

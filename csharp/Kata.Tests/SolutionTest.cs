@@ -1,0 +1,15 @@
+﻿namespace Kata.Tests;
+
+public class SolutionTest
+{
+    [Test, Order(1)]
+    public void TestToRoman_001()
+    {
+        int input = 1;
+        string expected = "I";
+
+        string actual = RomanNumerals.ToRoman(input);
+
+        Assert.That(actual, Is.EqualTo(expected));
+    }
+}

@@ -34,4 +34,15 @@ public class SolutionTest
 
         Assert.That(actual, Is.EqualTo(expected));
     }
+
+    [Test, Order(4)]
+    public void TestFromRoman_002()
+    {
+        string input = "II";
+        int expected = 2;
+
+        int actual = RomanNumerals.FromRoman(input);
+
+        Assert.That(actual, Is.EqualTo(expected));
+    }
 }
